@@ -1,23 +1,56 @@
 # DevOps Week 02
 
-A hands-on DevOps practice project focused on **Terraform, Git, GitHub, branching, merging, and infrastructure as code (IaC)**.
+A hands-on DevOps learning project focused on **Git, GitHub, Terraform, branching, merging, merge-conflict resolution, and Infrastructure as Code (IaC)**.
+
+---
 
 ## 📌 Project Overview
 
-This project is part of my DevOps learning journey. It demonstrates how to manage infrastructure configuration using Terraform and how to manage source code using Git and GitHub.
+This project demonstrates a practical Git and Terraform workflow.
 
-The project also includes practical Git branching and merge-conflict resolution.
+The project includes two development scenarios:
 
-## 🛠️ Technologies Used
+* **Dev1:** Git branch merging and merge-conflict resolution.
+* **Dev2:** Create a development branch from `main`, modify Terraform files, push the branch to GitHub, and merge it back into `main`.
+
+The overall workflow is:
+
+```text
+main
+ │
+ ├──────────────► dev1
+ │                 │
+ │                 ├── Modify files
+ │                 ├── Commit
+ │                 ├── Merge into main
+ │                 └── Resolve conflicts if required
+ │
+ └──────────────► dev2
+                   │
+                   ├── Modify main.tf
+                   ├── Modify variable.tf
+                   ├── Commit
+                   ├── Push dev2
+                   └── Merge dev2 → main
+```
+
+GitHub's recommended workflow uses branches to isolate changes from `main`, followed by review and merging.
+
+---
+
+# 🛠️ Technologies Used
 
 * Git
 * GitHub
 * Terraform
 * HCL
 * Infrastructure as Code (IaC)
-* Linux / Git Bash
+* Git Bash
+* Linux / Windows
 
-## 📂 Project Structure
+---
+
+# 📂 Project Structure
 
 ```text
 DevOps-Week-02/
@@ -28,65 +61,560 @@ DevOps-Week-02/
 └── .gitignore
 ```
 
-### File Description
+| File          | Description                  |
+| ------------- | ---------------------------- |
+| `main.tf`     | Main Terraform configuration |
+| `variable.tf` | Terraform input variables    |
+| `README.md`   | Project documentation        |
+| `.gitignore`  | Files excluded from Git      |
 
-| File          | Description                                              |
-| ------------- | -------------------------------------------------------- |
-| `main.tf`     | Contains the main Terraform infrastructure configuration |
-| `variable.tf` | Contains Terraform input variables                       |
-| `README.md`   | Project documentation                                    |
-| `.gitignore`  | Files excluded from Git tracking                         |
+---
 
-## 🔀 Git Branching
+# 🔀 Git Branching Strategy
 
-This project uses Git branches to manage development.
-
-Main branches used:
+The project uses the following branches:
 
 ```text
 main
  │
- └── dev1
+ ├── dev1
+ │
+ └── dev2
 ```
 
-The `dev1` branch is used for development and changes before merging them into `main`.
+### Branch Purpose
 
-### Check Current Branch
+| Branch | Purpose                                    |
+| ------ | ------------------------------------------ |
+| `main` | Main/stable branch                         |
+| `dev1` | Git merge and conflict-resolution practice |
+| `dev2` | Terraform development and merge practice   |
+
+A branch created from `main` starts as a snapshot of `main` at that point, allowing development without immediately changing `main`.
+
+---
+
+# 1️⃣ Clone the Repository
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+```
+
+Enter the project:
+
+```bash
+cd DevOps-Week-02
+```
+
+Check the repository:
+
+```bash
+git status
+```
+
+---
+
+# 2️⃣ Get Latest `main`
+
+Switch to `main`:
+
+```bash
+git checkout main
+```
+
+Pull the latest changes:
+
+```bash
+git pull origin main
+```
+
+Check the branch:
 
 ```bash
 git branch
 ```
 
-### Create a New Branch
+Expected:
+
+```text
+* main
+```
+
+---
+
+# 🌿 DEV1 PROCESS — Merge Conflict Practice
+
+## 3️⃣ Create `dev1`
+
+Create and switch to the `dev1` branch:
 
 ```bash
 git checkout -b dev1
 ```
 
-### Switch to Main
+Or:
+
+```bash
+git switch -c dev1
+```
+
+Check:
+
+```bash
+git branch
+```
+
+Expected:
+
+```text
+* dev1
+  main
+```
+
+---
+
+## 4️⃣ Modify Terraform Files on `dev1`
+
+Modify:
+
+```text
+main.tf
+variable.tf
+```
+
+For example:
+
+```bash
+code main.tf
+```
+
+and:
+
+```bash
+code variable.tf
+```
+
+Make your required changes and save the files.
+
+---
+
+## 5️⃣ Check Changes
+
+```bash
+git status
+```
+
+View the changes:
+
+```bash
+git diff
+```
+
+---
+
+## 6️⃣ Add and Commit Changes
+
+```bash
+git add main.tf variable.tf
+```
+
+Commit:
+
+```bash
+git commit -m "Update Terraform configuration on dev1"
+```
+
+---
+
+## 7️⃣ Push `dev1`
+
+```bash
+git push -u origin dev1
+```
+
+Now GitHub contains:
+
+```text
+main
+dev1
+```
+
+---
+
+# 🔀 DEV1 — Merge into `main`
+
+Switch to `main`:
 
 ```bash
 git checkout main
 ```
 
-### Merge Dev1 into Main
+Get the latest changes:
 
 ```bash
-git checkout main
+git pull origin main
+```
+
+Merge `dev1`:
+
+```bash
 git merge dev1
 ```
 
-## ⚔️ Merge Conflict Resolution
+If there are no conflicts, the merge will complete.
 
-If Git reports a conflict:
+---
+
+# ⚔️ DEV1 — Merge Conflict Resolution
+
+If Git reports:
 
 ```text
 CONFLICT (content): Merge conflict in main.tf
 CONFLICT (content): Merge conflict in variable.tf
+
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-Check the conflicted files:
+Check the status:
+
+```bash
+git status
+```
+
+You may see:
+
+```text
+both modified: main.tf
+both modified: variable.tf
+```
+
+---
+
+## 8️⃣ Open the Conflicted Files
+
+Open:
+
+```bash
+code main.tf
+```
+
+and:
+
+```bash
+code variable.tf
+```
+
+Git may show:
+
+```text
+<<<<<<< HEAD
+Code from main
+=======
+Code from dev1
+>>>>>>> dev1
+```
+
+### Meaning
+
+```text
+<<<<<<< HEAD
+```
+
+Beginning of the current `main` version.
+
+```text
+=======
+```
+
+Separator between the two versions.
+
+```text
+>>>>>>> dev1
+```
+
+End of the `dev1` version.
+
+---
+
+## 9️⃣ Manually Resolve the Conflict
+
+Choose the correct code or combine both versions.
+
+For example:
+
+```hcl
+resource "example" "demo" {
+  name = "devops-project"
+}
+```
+
+Remove all conflict markers:
+
+```text
+<<<<<<< HEAD
+=======
+>>>>>>> dev1
+```
+
+Do this for:
+
+```text
+main.tf
+variable.tf
+```
+
+---
+
+## 🔟 Check the Resolved Files
+
+Run:
+
+```bash
+git diff --check
+```
+
+Then:
+
+```bash
+git diff
+```
+
+Make sure there are no conflict markers remaining.
+
+---
+
+## 1️⃣1️⃣ Stage the Resolved Files
+
+```bash
+git add main.tf variable.tf
+```
+
+Check:
+
+```bash
+git status
+```
+
+---
+
+## 1️⃣2️⃣ Complete the Merge
+
+```bash
+git commit -m "Resolve merge conflict between main and dev1"
+```
+
+The `dev1` changes are now merged into `main`.
+
+---
+
+# 🌿 DEV2 PROCESS — Terraform Development
+
+Now we create another development branch from the latest `main`.
+
+---
+
+## 1️⃣3️⃣ Update `main`
+
+Make sure you are on `main`:
+
+```bash
+git checkout main
+```
+
+Pull the latest version:
+
+```bash
+git pull origin main
+```
+
+---
+
+## 1️⃣4️⃣ Create `dev2`
+
+Create the development branch:
+
+```bash
+git checkout -b dev2
+```
+
+Or:
+
+```bash
+git switch -c dev2
+```
+
+Check:
+
+```bash
+git branch
+```
+
+Expected:
+
+```text
+* dev2
+  main
+```
+
+---
+
+# 📝 DEV2 — Modify `main.tf`
+
+Open:
+
+```bash
+code main.tf
+```
+
+Make the required Terraform changes.
+
+Save the file.
+
+Check the changes:
+
+```bash
+git diff main.tf
+```
+
+---
+
+# 📝 DEV2 — Modify `variable.tf`
+
+Open:
+
+```bash
+code variable.tf
+```
+
+Make the required changes.
+
+Save the file.
+
+Check:
+
+```bash
+git diff variable.tf
+```
+
+---
+
+# 🧪 Terraform Validation
+
+Before committing, format the Terraform files:
+
+```bash
+terraform fmt
+```
+
+Validate the configuration:
+
+```bash
+terraform validate
+```
+
+If validation succeeds, continue with Git.
+
+---
+
+# 📋 Check Git Status
+
+```bash
+git status
+```
+
+Expected:
+
+```text
+On branch dev2
+
+Changes not staged for commit:
+    modified: main.tf
+    modified: variable.tf
+```
+
+---
+
+# ➕ Add the Modified Files
+
+```bash
+git add main.tf variable.tf
+```
+
+Or:
+
+```bash
+git add .
+```
+
+Check:
+
+```bash
+git status
+```
+
+---
+
+# 💾 Commit Changes on `dev2`
+
+```bash
+git commit -m "Update Terraform configuration on dev2"
+```
+
+---
+
+# ☁️ Push `dev2` to GitHub
+
+```bash
+git push -u origin dev2
+```
+
+GitHub now contains:
+
+```text
+main
+dev1
+dev2
+```
+
+---
+
+# 🔀 Merge `dev2` into `main`
+
+Switch to `main`:
+
+```bash
+git checkout main
+```
+
+Update `main`:
+
+```bash
+git pull origin main
+```
+
+Merge:
+
+```bash
+git merge dev2
+```
+
+If there are no conflicts, the merge will complete.
+
+---
+
+# ⚔️ If `dev2` Has a Merge Conflict
+
+Git may show:
+
+```text
+CONFLICT (content): Merge conflict in main.tf
+CONFLICT (content): Merge conflict in variable.tf
+```
+
+Check:
 
 ```bash
 git status
@@ -99,123 +627,87 @@ code main.tf
 code variable.tf
 ```
 
-Git will show conflict markers similar to:
+Resolve the conflicts manually.
 
-```text
-<<<<<<< HEAD
-Code from main
-=======
-Code from dev1
->>>>>>> dev1
-```
-
-Manually select or combine the correct code and remove the conflict markers.
-
-Then stage the resolved files:
+Then:
 
 ```bash
-git add main.tf
-git add variable.tf
-```
-
-Check the status:
-
-```bash
-git status
+git add main.tf variable.tf
 ```
 
 Complete the merge:
 
 ```bash
-git commit -m "Resolve merge conflict"
+git commit -m "Merge dev2 into main"
 ```
 
-## 🚀 Terraform Setup
+---
 
-### 1. Check Terraform Installation
+# 🚀 Push Updated `main`
+
+After the merge:
 
 ```bash
-terraform version
+git push origin main
 ```
 
-### 2. Initialize Terraform
+Now the `dev2` Terraform changes are available in the remote `main` branch.
 
-Run the following command from the project directory:
+---
 
-```bash
-terraform init
-```
-
-### 3. Validate Configuration
-
-```bash
-terraform validate
-```
-
-### 4. Format Terraform Files
-
-```bash
-terraform fmt
-```
-
-### 5. Create Terraform Plan
-
-```bash
-terraform plan
-```
-
-### 6. Apply Configuration
-
-Only apply the configuration after reviewing the plan:
-
-```bash
-terraform apply
-```
-
-### 7. Destroy Resources
-
-If resources were created and you no longer need them:
-
-```bash
-terraform destroy
-```
-
-## 🔄 Git Workflow
-
-The basic workflow used in this project is:
+# 🔄 Complete Project Workflow
 
 ```text
-Create / Clone Repository
-          │
-          ▼
-       git pull
-          │
-          ▼
-    Create Branch
-          │
-          ▼
-      Make Changes
-          │
-          ▼
-       git add
-          │
-          ▼
-      git commit
-          │
-          ▼
-       git push
-          │
-          ▼
-    Create Pull Request
-          │
-          ▼
-    Review Changes
-          │
-          ▼
-    Merge into main
+                         GitHub
+                           │
+                           ▼
+                         main
+                           │
+             ┌─────────────┴─────────────┐
+             │                           │
+             ▼                           ▼
+           dev1                         dev2
+             │                           │
+       Modify files                Modify main.tf
+             │                    Modify variable.tf
+             │                           │
+          Commit                     Commit
+             │                           │
+          Push dev1                 Push dev2
+             │                           │
+             ▼                           ▼
+        Merge → main                Merge → main
+             │                           │
+             ▼                           ▼
+       Resolve conflict             Resolve conflict
+       if required                  if required
+             │                           │
+             └─────────────┬─────────────┘
+                           ▼
+                         main
+                           │
+                           ▼
+                    Push to GitHub
 ```
 
-## 📋 Common Git Commands
+---
+
+# 📊 Dev1 vs Dev2
+
+| Feature              | `dev1`                  | `dev2`                |
+| -------------------- | ----------------------- | --------------------- |
+| Purpose              | Merge/conflict practice | Terraform development |
+| Created from         | `main`                  | Latest `main`         |
+| Modify `main.tf`     | Yes                     | Yes                   |
+| Modify `variable.tf` | Yes                     | Yes                   |
+| Commit               | Yes                     | Yes                   |
+| Push to GitHub       | Yes                     | Yes                   |
+| Merge into `main`    | Yes                     | Yes                   |
+| Conflict resolution  | Practice                | If required           |
+
+---
+
+# 🔧 Common Git Commands
 
 ### Check Status
 
@@ -223,16 +715,28 @@ Create / Clone Repository
 git status
 ```
 
-### View Branches
+### Show Branches
 
 ```bash
 git branch
 ```
 
-### View Commit History
+### Create Branch
 
 ```bash
-git log --oneline
+git checkout -b dev2
+```
+
+### Switch Branch
+
+```bash
+git checkout main
+```
+
+### Pull
+
+```bash
+git pull origin main
 ```
 
 ### Add Files
@@ -241,66 +745,125 @@ git log --oneline
 git add .
 ```
 
-### Commit Changes
+### Commit
 
 ```bash
-git commit -m "Update Terraform configuration"
+git commit -m "Your commit message"
 ```
 
 ### Push Branch
 
 ```bash
-git push origin dev1
+git push -u origin dev2
 ```
 
-### Pull Latest Changes
+### Merge
 
 ```bash
-git pull origin main
+git merge dev2
 ```
 
-### Merge Branch
+### View Commit History
 
 ```bash
-git merge dev1
+git log --oneline --graph --all
 ```
 
-## 🔐 Best Practices
+---
 
-* Do not commit passwords, API keys, or secrets.
-* Use `.gitignore` for Terraform-generated files and sensitive local files.
-* Always run `terraform fmt` before committing Terraform code.
-* Run `terraform validate` before pushing changes.
-* Review `terraform plan` before applying infrastructure changes.
-* Use feature/development branches instead of making every change directly on `main`.
-* Resolve merge conflicts carefully and test the final configuration.
+# 🏗️ Terraform Commands
 
-## 🎯 Learning Objectives
+Initialize Terraform:
 
-Through this project, I am practicing:
+```bash
+terraform init
+```
+
+Format files:
+
+```bash
+terraform fmt
+```
+
+Validate configuration:
+
+```bash
+terraform validate
+```
+
+Create execution plan:
+
+```bash
+terraform plan
+```
+
+Apply infrastructure:
+
+```bash
+terraform apply
+```
+
+Destroy infrastructure:
+
+```bash
+terraform destroy
+```
+
+---
+
+# 🔐 Best Practices
+
+* Keep `main` stable.
+* Create development branches for changes.
+* Pull the latest `main` before creating a new branch.
+* Use meaningful commit messages.
+* Review changes using `git diff`.
+* Run `terraform fmt`.
+* Run `terraform validate`.
+* Never commit passwords, API keys, or secrets.
+* Resolve merge conflicts carefully.
+* Use Pull Requests for team collaboration.
+* Merge only tested changes into `main`.
+
+GitHub's documented workflow is to create a branch, make and commit changes, open a pull request, review the changes, and merge them into `main`.
+
+---
+
+# 🎯 Learning Objectives
+
+This project helps practice:
 
 * Git fundamentals
 * GitHub repository management
-* Branch creation and management
-* Git merge operations
+* Branch creation
+* Branch switching
+* Git commits
+* Git push and pull
+* Git merge
 * Merge-conflict resolution
-* Terraform fundamentals
+* Terraform configuration
+* Terraform variables
 * Infrastructure as Code
-* Terraform file organization
-* Git-based DevOps workflow
+* DevOps development workflow
+* GitHub collaboration workflow
 
-## 👨‍💻 Author
+---
+
+# 👨‍💻 Author
 
 **Ganesh Udamale**
 
 Aspiring **DevOps / Cloud Engineer**
 
-## 📚 References
+---
+
+# 📚 References
 
 * [GitHub Documentation](https://docs.github.com/)
+* [Git Documentation](https://git-scm.com/docs)
 * [Terraform Documentation](https://developer.hashicorp.com/terraform/docs)
 
 ---
 
-⭐ If you find this project useful, feel free to explore the repository and follow my DevOps learning journey.
-# DevOps-Week-02
+⭐ **DevOps Week 02 — Git + GitHub + Terraform Practice**
+
