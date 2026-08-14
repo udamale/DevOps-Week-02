@@ -1,7 +1,7 @@
 
 #creation of vpc
 resource "aws_vpc" "name" {
-  cidr_block = "10.0.0.0/16"
+  cidr_block = var.vpd_cidr_block
   tags = {
     Name="cust-vpc"
   }
@@ -10,7 +10,7 @@ resource "aws_vpc" "name" {
 # creation of subnet 
 resource "aws_subnet" "public1" {
     vpc_id = aws_vpc.name.id
-    cidr_block = "10.0.0.0/24"
+    cidr_block = var.public_subnet1_cidr
     availability_zone = "ap-south-1a"
     tags = {
       Name="cust-vpc-public-subnet1-1a" 
@@ -19,7 +19,7 @@ resource "aws_subnet" "public1" {
 }
 resource "aws_subnet" "public2" {
     vpc_id = aws_vpc.name.id
-    cidr_block = "10.0.3.0/24"
+    cidr_block = var.public_subnet2_cidr
     availability_zone = "ap-south-1b"
     tags = {
       Name="cust-vpc-public-subnet2-1b" 
@@ -65,7 +65,7 @@ resource "aws_route_table_association" "public" {
   #private subnet inside cust vpc
 resource "aws_subnet" "private1" {
   vpc_id = aws_vpc.name.id
-  cidr_block = "10.0.1.0/24"
+  cidr_block = var.private_subnet1_cidr
   availability_zone = "ap-south-1a"
   tags = {
     Name="cust-vpc-web-subnet-1-1a"
